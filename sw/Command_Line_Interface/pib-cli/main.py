@@ -58,43 +58,45 @@ CMD_READ_ID_V   = 82   # 0x52
 CMD_READ_ID_FDC = 83   # 0x53
 
 # UART Commands for Solenoid Valves
-CMD_OPEN_SOL1  = 14   # 0x0E
-CMD_OPEN_SOL2  = 15   # 0x0F
-CMD_OPEN_SOL3  = 17   # 0x11
-CMD_OPEN_SOL4  = 18   # 0x12
-CMD_OPEN_SOL5  = 19   # 0x13
-CMD_OPEN_SOL6  = 20   # 0x14
-CMD_OPEN_SOL7  = 21   # 0x15
-CMD_OPEN_SOL8  = 22   # 0x16
-CMD_OPEN_SOL9  = 23   # 0x17
-CMD_OPEN_SOL10 = 24   # 0x18
-CMD_OPEN_SOL11 = 25   # 0x19
-CMD_OPEN_SOL12 = 26   # 0x1A
-CMD_OPEN_SOL13 = 27   # 0x1B
-CMD_OPEN_SOL14 = 28   # 0x1C
-CMD_OPEN_SOL15 = 29   # 0x1D
-CMD_OPEN_SOL16 = 30   # 0x1E
-CMD_OPEN_SOL17 = 31   # 0x1F
-CMD_OPEN_SOL18 = 32   # 0x20
+CMD_OPEN_SOL1 = 14   # 0x0E
+CMD_OPEN_SOL2 = 15   # 0x0F
+CMD_OPEN_SOL3 = 16   # 0x10
+CMD_OPEN_SOL4 = 17   # 0x11
+CMD_OPEN_SOL5 = 18   # 0x12
+CMD_OPEN_SOL6 = 19   # 0x13
+CMD_OPEN_SOL7 = 20   # 0x14
+CMD_OPEN_SOL8 = 21   # 0x15
+CMD_OPEN_SOL9 = 22   # 0x16
+CMD_OPEN_SOL10 = 23  # 0x17
+CMD_OPEN_SOL11 = 24  # 0x18
+CMD_OPEN_SOL12 = 25  # 0x19
+CMD_OPEN_SOL13 = 26  # 0x1A
+CMD_OPEN_SOL14 = 27  # 0x1B
+CMD_OPEN_SOL15 = 28  # 0x1C
+CMD_OPEN_SOL16 = 29  # 0x1D
+CMD_OPEN_SOL17 = 30  # 0x1E
+CMD_OPEN_SOL18 = 31  # 0x1F
 
-CMD_CLOSE_SOL1  = 33   # 0x21
-CMD_CLOSE_SOL2  = 34   # 0x22
-CMD_CLOSE_SOL3  = 35   # 0x23
-CMD_CLOSE_SOL4  = 36   # 0x24
-CMD_CLOSE_SOL5  = 37   # 0x25
-CMD_CLOSE_SOL6  = 38   # 0x26
-CMD_CLOSE_SOL7  = 39   # 0x27
-CMD_CLOSE_SOL8  = 40   # 0x28
-CMD_CLOSE_SOL9  = 41   # 0x29
-CMD_CLOSE_SOL10 = 42   # 0x2A
-CMD_CLOSE_SOL11 = 43   # 0x2B
-CMD_CLOSE_SOL12 = 44   # 0x2C
-CMD_CLOSE_SOL13 = 45   # 0x2D
-CMD_CLOSE_SOL14 = 46   # 0x2E
-CMD_CLOSE_SOL15 = 47   # 0x2F
-CMD_CLOSE_SOL16 = 48   # 0x30
-CMD_CLOSE_SOL17 = 49   # 0x31
-CMD_CLOSE_SOL18 = 50   # 0x32
+CMD_CLOSE_SOL1 = 32   # 0x20
+CMD_CLOSE_SOL2 = 33   # 0x21
+CMD_CLOSE_SOL3 = 34   # 0x22
+CMD_CLOSE_SOL4 = 35   # 0x23
+CMD_CLOSE_SOL5 = 36   # 0x24
+CMD_CLOSE_SOL6 = 37   # 0x25
+CMD_CLOSE_SOL7 = 38   # 0x26
+CMD_CLOSE_SOL8 = 39   # 0x27
+CMD_CLOSE_SOL9 = 40   # 0x28
+CMD_CLOSE_SOL10 = 41  # 0x29
+CMD_CLOSE_SOL11 = 42  # 0x2A
+CMD_CLOSE_SOL12 = 43  # 0x2B
+CMD_CLOSE_SOL13 = 44  # 0x2C
+CMD_CLOSE_SOL14 = 45  # 0x2D
+CMD_CLOSE_SOL15 = 46  # 0x2E
+CMD_CLOSE_SOL16 = 47  # 0x2F
+CMD_CLOSE_SOL17 = 48  # 0x30
+CMD_CLOSE_SOL18 = 49  # 0x31
+
+# 0x32 free 
 
 CMD_READ_VALVE_STATE_1  = 91    # 0x5B
 CMD_READ_VALVE_STATE_2  = 92    # 0x5C
@@ -160,6 +162,22 @@ CMD_SAFETY_BEGIN          = 114   # 0x72
 CMD_SAFETY_STOP_HEAT_TEST = 114   # 0x72
 CMD_SAFETY_STOP_READ_DATA = 115   # 0x73
 
+
+# Be able to receive data back such as statuses
+
+
+# Create a new thread here to be able to read from the data AND send commands at the same time. 
+
+
+
+# Be able to read entire data packet while commanding the PIB 
+# - entails neededing to figure out how the arduino board can receive the packets and store them in a buffer for the software to send back to my computer data that I can read while being able to command 
+# Utilize the tkinter project for displaying this I think it's a good back up to have. 
+
+# why does it take a couple times to get a good link between arduino and computer and pib reception of cmds. 
+
+# add threads to the arduino so that the arduino board is more like an OBC 
+
 class SerialLink: # https://docs.python.org/3/tutorial/classes.html 
 
 # "When a class defines an __init__() method, class instantiation automatically invokes __init__() for the newly created class instance. So in this example, a new, initialized instance can be obtained by"
@@ -185,7 +203,8 @@ class SerialLink: # https://docs.python.org/3/tutorial/classes.html
             raise ValueError(f"Command code out of range for 1 byte: {code}")
         if not 0 <= arg <= 255:
             raise ValueError(f"Argument out of range: {arg}")
-        payload = struct.pack("BB", code, arg)  # always 2 bytes // 
+        
+        payload = struct.pack("BBB", code, arg, 1)  # always 3 bytes with sequence number 1 // 
         self.conn.write(payload) # sends the bit value // 
 
     def read_response(self, terminator: bytes = b'\n') -> str:
@@ -225,6 +244,7 @@ class PIBShell(cmd.Cmd): # https://realpython.com/ref/stdlib/cmd/
 
 
 
+
     # Break Works. 
     # def do_toggle_test(self, arg):
     #     x = 0
@@ -257,46 +277,46 @@ class PIBShell(cmd.Cmd): # https://realpython.com/ref/stdlib/cmd/
     
         # self.pib.send_command(CMD_HEAT_CATALYST)
 
-        filename = arg.strip() or "telemetry.csv" # create file name using the arg put 
+        # filename = arg.strip() or "telemetry.csv" # create file name using the arg put 
 
-        # https://www.geeksforgeeks.org/python/working-csv-files-python/ 
+        # # https://www.geeksforgeeks.org/python/working-csv-files-python/ 
 
-        # now how do we loop from here and keep reading data until we hit Ctrl + C
+        # # now how do we loop from here and keep reading data until we hit Ctrl + C
      
-        # reads the packet from serial monitor 
+        # # reads the packet from serial monitor 
 
 
-        with open(filename, "w", newline="") as f: 
-            writer = None 
-            try:
-                while True:
-                    raw = self.pib.conn.readline().decode("utf-8", errors="ignore").strip()
-                    if not raw:
-                        print("No response")
-                        continue
-                    try:
-                        packet = json.loads(raw)
-                        if packet.get("type") != "data":
-                            print(packet)
-                            continue
-                        values = packet["value"]
-                    except (json.JSONDecodeError, KeyError):
-                        print("Skipping bad line: ", raw[:80])
-                        continue
-                    print("Packet Achieved")
-                    row = {"timestamp": time.time(), **values}
+        # with open(filename, "w", newline="") as f: 
+        #     writer = None 
+        #     try:
+        #         while True:
+        #             raw = self.pib.conn.readline().decode("utf-8", errors="ignore").strip()
+        #             if not raw:
+        #                 print("No response")
+        #                 continue
+        #             try:
+        #                 packet = json.loads(raw)
+        #                 if packet.get("type") != "data":
+        #                     print(packet)
+        #                     continue
+        #                 values = packet["value"]
+        #             except (json.JSONDecodeError, KeyError):
+        #                 print("Skipping bad line: ", raw[:80])
+        #                 continue
+        #             print("Packet Achieved")
+        #             row = {"timestamp": time.time(), **values}
 
-                    if writer is None:
+        #             if writer is None:
 
-                        writer = csv.DictWriter(f, fieldnames=list(row.keys()), extrasaction="ignore")
-                        writer.writeheader()
+        #                 writer = csv.DictWriter(f, fieldnames=list(row.keys()), extrasaction="ignore")
+        #                 writer.writeheader()
 
-                    writer.writerow(row)
-                    f.flush()
-            except KeyboardInterrupt:
-                print("Read Stopped")
-            finally: # finally does... 
-                self.pib.conn.close()
+        #             writer.writerow(row)
+        #             f.flush()
+        #     except KeyboardInterrupt:
+        #         print("Read Stopped")
+        #     finally: # finally does... 
+        #         self.pib.conn.close()
 
 
 
@@ -693,7 +713,7 @@ class PIBShell(cmd.Cmd): # https://realpython.com/ref/stdlib/cmd/
 
 
         # parameterized command
-    def do_set_duty_1(self, args):
+    def do_set_duty_1(self, args): # valve 9
         '''Set the duty cycle for the pressure regulation on the payload interface board.'''
 
         try: 
@@ -754,6 +774,9 @@ class PIBShell(cmd.Cmd): # https://realpython.com/ref/stdlib/cmd/
             return
 
         self.pib.send_command(REGULATE_PRESSURE_TWO_F_INPUT_VALUE, f)
+
+
+    
 
 
 
