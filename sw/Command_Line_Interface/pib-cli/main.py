@@ -505,7 +505,7 @@ class PIBShell(cmd.Cmd): # https://realpython.com/ref/stdlib/cmd/
             if response:
                 print(f"PIB says: {response}" + " Pa") 
 
-    def do_read_capacitancez(self, arg):
+    def do_read_capacitance(self, arg):
         """Read the capacitance chip from the payload interface board."""
         print("Reading pressure from sensor " + arg + "...")
 
